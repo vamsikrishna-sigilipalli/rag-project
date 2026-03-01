@@ -1,0 +1,25 @@
+{
+  "text": "today  with them tomorrow",
+  "type": "final",
+  "timestamp": "2026-02-28T19:29:30.272Z",
+  "analysis": {
+    "word_count": 4,
+    "sentence_count": 1,
+    "char_count": 25,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "today",
+      "tomorrow"
+    ],
+    "sentiment": "Neutral",
+    "topics": [],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 4  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nKey terms: today, tomorrow"
+  },
+  "pdf_file": "voice_report_20260228_192930.pdf"
+}

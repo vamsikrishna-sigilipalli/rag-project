@@ -1,0 +1,32 @@
+{
+  "text": "hello my name is Nainital I am studying currently 3rd year B.Tech",
+  "type": "final",
+  "timestamp": "2026-02-28T22:14:38.523Z",
+  "analysis": {
+    "word_count": 12,
+    "sentence_count": 2,
+    "char_count": 65,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "hello",
+      "name",
+      "nainital",
+      "studying",
+      "currently",
+      "year",
+      "tech"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Education"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "📋 **Report Information:**\n• Word count: 12\n• Sentences: 2\n• Reading time: ~1 minute(s)\n• Sentiment: Neutral\n• Characters: 65\n\n🔍 **Key Findings:**\n• **Topics:** Education\n• **Important Keywords:** hello, name, nainital, studying, currently, year, tech"
+  },
+  "pdf_file": "voice_report_20260228_221438.pdf"
+}

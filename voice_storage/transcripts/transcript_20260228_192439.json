@@ -1,0 +1,24 @@
+{
+  "text": "number",
+  "type": "final",
+  "timestamp": "2026-02-28T19:24:39.036Z",
+  "analysis": {
+    "word_count": 1,
+    "sentence_count": 1,
+    "char_count": 6,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "number"
+    ],
+    "sentiment": "Neutral",
+    "topics": [],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 1  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nKey terms: number"
+  },
+  "pdf_file": "voice_report_20260228_192439.pdf"
+}

@@ -1,0 +1,24 @@
+{
+  "text": "history",
+  "type": "final",
+  "timestamp": "2026-02-28T19:24:55.436Z",
+  "analysis": {
+    "word_count": 1,
+    "sentence_count": 1,
+    "char_count": 7,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "history"
+    ],
+    "sentiment": "Neutral",
+    "topics": [],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 1  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nKey terms: history"
+  },
+  "pdf_file": "voice_report_20260228_192455.pdf"
+}

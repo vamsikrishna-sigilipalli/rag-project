@@ -1,0 +1,35 @@
+{
+  "text": "This is a test transcript for PDF generation. The current date and time should now be properly displayed in the generated PDF report.",
+  "type": "final",
+  "timestamp": "2026-03-01T12:37:00Z",
+  "analysis": {
+    "word_count": 23,
+    "sentence_count": 2,
+    "char_count": 133,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "pdf",
+      "test",
+      "transcript",
+      "generation",
+      "current",
+      "date",
+      "time",
+      "now",
+      "properly",
+      "displayed"
+    ],
+    "sentiment": "Neutral",
+    "topics": [],
+    "questions": [],
+    "action_items": [
+      "should now be properly displayed in the generated PDF report."
+    ],
+    "summary": "Words: 23  |  Sentences: 2  |  Reading time: ~1 min  |  Sentiment: Neutral\nKey terms: pdf, test, transcript, generation, current, date\nAction items: 1"
+  },
+  "pdf_file": "voice_report_20260301_123700.pdf"
+}

@@ -1,0 +1,36 @@
+{
+  "text": "Technology has changed the way people leave work and communicate in the past communication was low and Limited people use letters that took days or an even months to reach others today with the help of the internet and smartphone communication happens instantly through messages emails and video calls",
+  "type": "final",
+  "timestamp": "2026-02-28T19:30:44.518Z",
+  "analysis": {
+    "word_count": 49,
+    "sentence_count": 1,
+    "char_count": 301,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "people",
+      "communication",
+      "technology",
+      "changed",
+      "way",
+      "leave",
+      "work",
+      "communicate",
+      "past",
+      "low"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Business",
+      "Technology"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 49  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Business, Technology\nKey terms: people, communication, technology, changed, way, leave"
+  },
+  "pdf_file": "voice_report_20260228_193044.pdf"
+}

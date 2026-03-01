@@ -1,0 +1,36 @@
+{
+  "text": "hello hi my name is Nayan country pursuing B.Tech in Computer Science and Engineering",
+  "type": "final",
+  "timestamp": "2026-02-28T20:29:16.935Z",
+  "analysis": {
+    "word_count": 14,
+    "sentence_count": 2,
+    "char_count": 85,
+    "reading_time": 1,
+    "names": [
+      "Computer Science"
+    ],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "hello",
+      "name",
+      "nayan",
+      "country",
+      "pursuing",
+      "tech",
+      "computer",
+      "science",
+      "engineering"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Technology"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 14  |  Sentences: 2  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Technology\nKey terms: hello, name, nayan, country, pursuing, tech\nNames: Computer Science"
+  },
+  "pdf_file": "voice_report_20260228_202916.pdf"
+}

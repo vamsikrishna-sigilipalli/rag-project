@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLU RAG CHATBOT</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons for sidebar icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Common font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="d-flex vh-100">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar bg-dark text-white p-3 d-flex flex-column">
+            <!-- Toggle Button -->
+            <button class="toggle-btn" onclick="toggleSidebar()">
+                <i class="bi bi-chevron-left" id="toggle-icon"></i>
+            </button>
+        
+            <!-- Navigation Items -->
+            <ul class="nav flex-column flex-grow-1">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="#" onclick="switchView('ask')">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        <span class="sidebar-text">Ask</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#" onclick="switchView('voice')">
+                        <i class="bi bi-mic me-2"></i>
+                        <span class="sidebar-text">Voice</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#" onclick="switchView('history')">
+                        <i class="bi bi-clock-history me-2"></i>
+                        <span class="sidebar-text">History</span>
+                    </a>
+                </li>
+                
+
+                <!-- File Explorer Section -->
+                <li class="nav-item mt-3">
+                    <a class="nav-link text-white d-flex align-items-center" href="#" data-bs-toggle="collapse" data-bs-target="#filesCollapse">
+                        <i class="bi bi-folder2 me-2"></i>
+                        <span class="sidebar-text">File Explorer</span>
+                        <i class="bi bi-chevron-down ms-auto sidebar-text"></i>
+                    </a>
+                    <div class="collapse show collapse-content" id="filesCollapse">
+                        
+                        <!-- Upload Button -->
+                        <div class="mb-2 ms-3">
+                            <button class="btn btn-sm btn-outline-primary w-100" onclick="showRealFileUpload()">
+                                <i class="bi bi-upload me-1"></i> Upload New File
+                            </button>
+                        </div>
+                        <ul class="nav flex-column ms-3" id="files-list">
+                            <!-- User Uploaded Files Section -->
+                            <div id="user-uploaded-files" class="mt-2">
+                                <!-- User uploaded files will appear here -->
+                            </div>
+                        </ul>
+                        
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-grow-1 d-flex flex-column bg-gradient">
+            <!-- View Container -->
+            <div id="main-view" class="flex-grow-1">
+                <!-- Ask/Chat View -->
+                <div id="ask-view" class="view-content">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h1 class="chatbot-title mb-0">
+                                <span class="title-part">K</span>
+                                <span class="title-part">L</span>
+                                <span class="title-part">U</span>
+                                <span class="title-connector">&nbsp;AI CHATBOT&nbsp;</span>
+                            </h1>
+                        </div>
+                        <div class="chat-body">
+                            <div id="chat-box" class="chat-box">
+                                <!-- Messages will be displayed here -->
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="input-group">
+                                <input type="text" id="user-input" class="form-control" placeholder="Type your question or drag files here...">
+                                <button class="btn btn-secondary" id="voice-btn" onclick="toggleVoiceRecording()" title="Start Voice Recording">
+                                    <i class="bi bi-mic" id="voice-icon"></i>
+                                </button>
+                                <button class="btn btn-primary" onclick="sendMessage()">
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </div>
+                            <!-- Voice Recording Status -->
+                            <div id="voice-status" class="voice-status mt-2" style="display: none;">
+                                <div class="d-flex align-items-center">
+                                    <div class="recording-indicator me-2"></div>
+                                    <span id="voice-status-text">Listening...</span>
+                                    <button class="btn btn-sm btn-danger ms-auto" onclick="stopVoiceRecording()">
+                                        <i class="bi bi-stop-circle"></i> Stop
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Mode View -->
+                <div id="voice-view" class="voice-container" style="display: none;">
+                    <div class="voice-header">
+                        <h1 class="voice-title">
+                            <span>V</span><span>O</span><span>I</span><span>C</span><span>E</span>
+                            <span>&nbsp;MODE&nbsp;</span>
+                        </h1>
+                        <p class="voice-subtitle">Speak, Analyze, and Generate PDF Reports</p>
+                    </div>
+
+                    <div class="voice-content">
+                        <!-- Main Voice Section -->
+                        <div class="voice-main">
+                            <div class="voice-controls">
+                                <button class="voice-record-btn" id="voice-record-btn" onclick="startVoiceModeRecording()">
+                                    <i class="bi bi-mic-fill" id="voice-mic"></i>
+                                    <span>Start Recording</span>
+                                </button>
+                                <button class="voice-stop-btn" id="voice-stop-btn" onclick="stopVoiceModeRecording()" style="display: none;">
+                                    <i class="bi bi-stop-fill"></i>
+                                    <span>Stop Recording</span>
+                                </button>
+                            </div>
+
+                            <div class="voice-status" id="voice-status">
+                                <i class="bi bi-mic"></i>
+                                <span>Click to start recording...</span>
+                            </div>
+
+                            <div class="voice-transcript-container">
+                                <div class="transcript-wrapper">
+                                    <!-- Left Side - Live Transcript -->
+                                    <div class="transcript-left">
+                                        <h5><i class="bi bi-file-text me-2"></i>Live Transcript</h5>
+                                        <div id="voice-transcript" class="voice-transcript">
+                                            <div class="transcript-placeholder">
+                                                <i class="bi bi-mic"></i>
+                                                <p>Your spoken text will appear here in real-time...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Side - Summary Box -->
+                                    <div class="transcript-right">
+                                        <h5><i class="bi bi-lightbulb me-2"></i>Key Points & Summary</h5>
+                                        <div id="voice-summary-box" class="voice-summary-box">
+                                            <div class="summary-placeholder">
+                                                <i class="bi bi-chat-quote"></i>
+                                                <p>Key points of your spoken text will appear here...</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Download Buttons -->
+                                        <div class="summary-download-buttons">
+                                            <button class="btn-download-keywords" id="btn-download-keywords" onclick="downloadKeywordsOnly()" disabled title="Download only the extracted keywords">
+                                                <i class="bi bi-tags"></i>
+                                                <span>Download Keywords</span>
+                                            </button>
+                                            <button class="btn-download-report" id="btn-download-report" onclick="saveAndDownload()" disabled title="Download complete document with full analysis">
+                                                <i class="bi bi-file-pdf"></i>
+                                                <span>Save & Download Report</span>
+                                            </button>
+                                        </div>
+                                        <div class="download-status-text" id="download-status-text">
+                                            Start speaking to see key points and enable downloads
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- History View -->
+                <div id="history-view" class="view-content" style="display: none; height: 100%; overflow: hidden;">
+                    <div class="container-fluid h-100">
+                        <div class="row h-100">
+                            <div class="col-12 d-flex flex-column h-100">
+                                <div class="history-controls mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h4 class="text-white mb-0">
+                                            <i class="bi bi-clock-history me-2"></i>
+                                            Chat History
+                                        </h4>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="clearHistory()">
+                                            <i class="bi bi-trash me-1"></i> Clear History
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="history-content flex-grow-1 overflow-auto" id="history-container">
+                                    <div class="text-center text-muted py-5">
+                                        <div class="mb-3">
+                                            <i class="bi bi-clock-history" style="font-size: 4rem; opacity: 0.3;"></i>
+                                        </div>
+                                        <h5 class="mb-2">No chat history available yet</h5>
+                                        <p class="mb-0">Start a conversation to see your history here.</p>
+                                        <small class="text-muted">Your conversations are automatically saved.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal fade" id="fileUploadModal" tabindex="-1" aria-labelledby="fileUploadModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fileUploadModalLabel">File Upload</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="uploaded-file-info" class="mb-3">
+                        <!-- File info will be displayed here -->
+                    </div>
+                    <div class="mb-3">
+                        <label for="file-context" class="form-label">Add context for this file:</label>
+                        <textarea class="form-control bg-secondary text-white" id="file-context" rows="3" placeholder="What would you like to know about this file?"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="processUploadedFile()">Process File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Actions Modal -->
+    <div class="modal fade" id="fileActionsModal" tabindex="-1" aria-labelledby="fileActionsModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fileActionsModalLabel">File Actions</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="file-actions-info" class="mb-3">
+                        <!-- File info will be displayed here -->
+                    </div>
+                    <div class="mb-3">
+                        <label for="file-action-type" class="form-label">What would you like to do with this file?</label>
+                        <select class="form-select bg-secondary text-white" id="file-action-type">
+                            <option value="analyze">Analyze Content</option>
+                            <option value="summarize">Summarize</option>
+                            <option value="extract">Extract Key Points</option>
+                            <option value="qa">Question & Answer</option>
+                            <option value="custom">Custom Request</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="custom-request-container" style="display: none;">
+                        <label for="file-custom-request" class="form-label">Custom Request:</label>
+                        <textarea class="form-control bg-secondary text-white" id="file-custom-request" rows="2" placeholder="Enter your specific request..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="processFileAction()">Process File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Markdown parser (marked.js) for formatting bot responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- DOMPurify for sanitizing HTML generated from markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@2.3.6/dist/purify.min.js"></script>
+    <script src="script.js"></script>
+    <!-- File Upload Integration -->
+    <script src="upload-integration.js"></script>
+    <!-- Voice Functionality -->
+    <script src="voice.js"></script>
+</body>
+</html>

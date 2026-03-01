@@ -1,0 +1,36 @@
+{
+  "text": "work and communicate in the past communication was low and PP use letter that took days or even wants to which other today with the help of the internet and not the communication happen intentaly to messages female and video call",
+  "type": "final",
+  "timestamp": "2026-02-28T19:26:46.489Z",
+  "analysis": {
+    "word_count": 41,
+    "sentence_count": 1,
+    "char_count": 229,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "communication",
+      "work",
+      "communicate",
+      "past",
+      "low",
+      "use",
+      "letter",
+      "took",
+      "days",
+      "even"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Business",
+      "Technology"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 41  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Business, Technology\nKey terms: communication, work, communicate, past, low, use"
+  },
+  "pdf_file": "voice_report_20260228_192646.pdf"
+}

@@ -1,0 +1,31 @@
+{
+  "text": "hello my name is na I am currently pursuing B.Tech in computer",
+  "type": "final",
+  "timestamp": "2026-02-28T19:20:30.131Z",
+  "analysis": {
+    "word_count": 12,
+    "sentence_count": 2,
+    "char_count": 62,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "hello",
+      "name",
+      "currently",
+      "pursuing",
+      "tech",
+      "computer"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Technology"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 12  |  Sentences: 2  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Technology\nKey terms: hello, name, currently, pursuing, tech, computer"
+  },
+  "pdf_file": "voice_report_20260228_192030.pdf"
+}

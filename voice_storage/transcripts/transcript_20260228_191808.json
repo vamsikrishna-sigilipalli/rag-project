@@ -1,0 +1,35 @@
+{
+  "text": "my name is Vamsi I am studying B.Tech 3rd year ke liye University Vijayawada",
+  "type": "final",
+  "timestamp": "2026-02-28T19:18:08.940Z",
+  "analysis": {
+    "word_count": 14,
+    "sentence_count": 2,
+    "char_count": 76,
+    "reading_time": 1,
+    "names": [
+      "University Vijayawada"
+    ],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "name",
+      "vamsi",
+      "studying",
+      "tech",
+      "year",
+      "liye",
+      "university",
+      "vijayawada"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Education"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 14  |  Sentences: 2  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Education\nKey terms: name, vamsi, studying, tech, year, liye\nNames: University Vijayawada"
+  },
+  "pdf_file": "voice_report_20260228_191808.pdf"
+}

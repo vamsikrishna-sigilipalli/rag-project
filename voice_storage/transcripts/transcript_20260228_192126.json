@@ -1,0 +1,36 @@
+{
+  "text": "Technology has changed the way people's live work and communicate in the past communication was slow and Limited people used letters that took days or even months to reach others today with the help of Internet and smartphone communication happens intensely through messages email send video calls",
+  "type": "final",
+  "timestamp": "2026-02-28T19:21:26.340Z",
+  "analysis": {
+    "word_count": 47,
+    "sentence_count": 1,
+    "char_count": 297,
+    "reading_time": 1,
+    "names": [],
+    "dates": [],
+    "emails": [],
+    "phones": [],
+    "keywords": [
+      "people",
+      "communication",
+      "technology",
+      "changed",
+      "way",
+      "live",
+      "work",
+      "communicate",
+      "past",
+      "slow"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Business",
+      "Technology"
+    ],
+    "questions": [],
+    "action_items": [],
+    "summary": "Words: 47  |  Sentences: 1  |  Reading time: ~1 min  |  Sentiment: Neutral\nTopics: Business, Technology\nKey terms: people, communication, technology, changed, way, live"
+  },
+  "pdf_file": "voice_report_20260228_192126.pdf"
+}
